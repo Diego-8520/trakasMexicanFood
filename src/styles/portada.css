@@ -1,21 +1,51 @@
-/* Estilos compartidos de la portada (no se cargan en /menu) */
-/* Botones compartidos */
-.btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
-  min-height: 52px; padding: .2rem 1.6rem 0; border-radius: 999px;
-  text-decoration: none; font-size: 1.2rem; cursor: pointer;
-  transition: transform .2s var(--ease-out), background .2s, box-shadow .2s;
+/* Portada "Cine de comal", versión street-luxury (no se carga en /menu).
+   Reglas: negro + hueso + un solo rojo · esquinas rectas · filetes de 1 px ·
+   Trakas Brush solo como acento (hero, números, El Chile, firma final) · Archivo para todo lo demás. */
+@font-face {
+  font-family: "Archivo";
+  src: url("/fonts/Archivo.woff2") format("woff2");
+  font-weight: 100 900; font-stretch: 62% 125%; font-display: swap;
 }
-.btn:active { transform: scale(.98); }
-.btn--chico { min-height: 44px; padding-inline: 1.2rem; font-size: 1.1rem; }
-.btn--sol { background: var(--maiz); color: var(--comal); }
-.btn--sol:hover { background: #ffd04a; }
-.btn--vidrio { background: rgba(255,246,229,.08); color: var(--tortilla); border: 1px solid rgba(255,246,229,.2);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.1); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
-.btn--vidrio:hover { background: rgba(255,246,229,.14); }
-.btn--nopal { background: var(--nopal); color: #fff; box-shadow: 0 6px 0 #0f4a1f; }
+:root {
+  --negro: #0b0a09;
+  --negro-2: #161412;
+  --hueso: #efece6;
+  --hueso-2: #a8a39a;          /* texto secundario sobre negro: 7.6:1 */
+  --tinta-2: #57524b;          /* texto secundario sobre hueso: 6.6:1 */
+  --rojo: #d02316;             /* rojo de la cinta */
+  --filete: rgba(239,236,230,.18);
+  --filete-t: rgba(11,10,9,.2);
+  --margen: clamp(1.25rem, 3.4vw, 3.5rem);
+  --aire: clamp(4.75rem, 9vw, 8.5rem);
+  --f-texto: "Archivo", system-ui, sans-serif;
+  --nav-h: 72px;
+}
+html { scroll-padding-top: var(--nav-h); }
+html body { background: var(--negro); color: var(--hueso); font: 400 1.0625rem/1.55 var(--f-texto); -webkit-font-smoothing: antialiased; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
 
-/* Encabezado de sección (concepto B) */
-.kicker { display: flex; align-items: center; gap: .8rem; margin: 0 0 1rem; color: var(--maiz); font-size: 1.05rem; }
-.kicker::before { content: ''; width: 2.5rem; height: 2px; background: currentColor; }
-.seccion-titulo { font-size: clamp(2.6rem, 5vw, 4.4rem); line-height: .95; color: var(--tortilla); }
+.titular { font: 800 clamp(2.1rem, 6.1vw, 6rem)/.94 var(--f-texto); font-stretch: 122%; letter-spacing: -.035em; text-transform: uppercase; text-wrap: balance; }
+.dato { font: 600 .9375rem/1.35 var(--f-texto); font-stretch: 112%; }
+
+.boton {
+  display: inline-flex; align-items: center; justify-content: center; gap: .7rem; min-height: 54px; padding: 0 1.6rem;
+  background: var(--hueso); color: var(--negro); text-decoration: none;
+  font: 700 .9375rem/1 var(--f-texto); font-stretch: 114%; border: 1px solid var(--hueso);
+  transition: background .25s, color .25s, border-color .25s;
+}
+.boton:hover { background: transparent; color: var(--hueso); }
+.boton--tinta { background: var(--negro); color: var(--hueso); border-color: var(--negro); }
+.boton--tinta:hover { background: transparent; color: var(--negro); }
+.enlace { display: inline-flex; align-items: center; min-height: 54px; color: inherit; font: 600 .9375rem/1 var(--f-texto); font-stretch: 112%;
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .45em; transition: text-underline-offset .25s; }
+.enlace:hover { text-underline-offset: .7em; }
+
+/* Botón fijo de WhatsApp, en el lenguaje de la portada */
+body a.wa.wa--fijo { left: auto; right: 1rem; background: var(--hueso); color: var(--negro); border: 1px solid var(--negro); border-radius: 0; box-shadow: 0 18px 40px rgba(11,10,9,.4);
+  min-height: 54px; font: 700 .9375rem/1 var(--f-texto); font-stretch: 114%; letter-spacing: 0; text-transform: none; }
+
+
+p { text-wrap: pretty; }
+
+/* Foco visible sobre negro, hueso y rojo */
+body .boton:focus-visible, body a.wa.wa--fijo:focus-visible { outline: 2px solid var(--hueso); outline-offset: 0; box-shadow: 0 0 0 5px var(--negro), 0 0 0 7px var(--hueso); }

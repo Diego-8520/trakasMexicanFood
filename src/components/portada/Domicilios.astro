@@ -1,41 +1,40 @@
 ---
+// Domicilios: una sola superficie roja, el número como gráfico y el Chile en moto.
 import { Image } from 'astro:assets';
-import WhatsAppCTA from '../WhatsAppCTA.astro';
-import EstadoHorario from '../EstadoHorario.astro';
 import { trakas, marca } from '../../data/trakas';
+import { whatsappUrl } from '../../lib/formato';
 import moto from '../../assets/brand/mascota/chile-moto.png';
 ---
 <section id="domicilios" class="dom" aria-labelledby="dom-titulo">
   <div class="dom__texto">
-    <p class="label kicker">Domicilios</p>
-    <h2 id="dom-titulo" class="display seccion-titulo">Te lo llevamos<br /><span>volando</span></h2>
-    <p>Escríbenos por WhatsApp, elige plato y proteína, y el Chile sale en moto con tu pedido recién salido del comal.</p>
-    <div class="dom__acciones">
-      <WhatsAppCTA mensaje={marca.whatsapp.domicilio} />
-      <a class="dom__tel label" href={`tel:+${trakas.whatsapp}`}>{trakas.telefonoVisible}</a>
-    </div>
-    <EstadoHorario variante="chip" />
+    <h2 id="dom-titulo" class="titular"><span>Del comal</span> <span>a tu puerta</span></h2>
+    <p>Escribe por WhatsApp, di qué se te antoja y El Chile arranca con tu pedido recién hecho.</p>
+    <a class="boton boton--tinta" href={whatsappUrl(marca.whatsapp.domicilio)} target="_blank" rel="noopener">Pedir un domicilio</a>
   </div>
-  <div class="dom__arte">
-    <div class="dom__vel" aria-hidden="true"></div>
-    <Image src={moto} alt="El Chile repartiendo en moto" widths={[360, 560, 760]} sizes="(min-width: 900px) 40vw, 80vw" quality={75} class="dom__moto" />
-  </div>
+  <div class="dom__arte"><Image src={moto} alt="El Chile repartiendo en moto" widths={[480, 800, 1200]} sizes="(min-width: 768px) 48vw, 90vw" quality={80} class="dom__moto" /></div>
+  <a class="dom__tel" href={`tel:+${trakas.whatsapp}`} aria-label={`Llamar al ${trakas.telefonoVisible}`}>{trakas.telefonoVisible}</a>
 </section>
 <style>
-  .dom { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 2rem; overflow: hidden;
-    padding: clamp(4rem, 8vw, 7rem) clamp(1.2rem, 5vw, 5rem);
-    background: linear-gradient(160deg, #1f1714, var(--comal)); border-block: 1px solid rgba(255,246,229,.08); }
-  .seccion-titulo span { color: var(--maiz); }
-  .dom__texto > p { max-width: 32rem; color: rgba(255,246,229,.78); font-size: 1.08rem; line-height: 1.65; margin: 1.4rem 0 1.8rem; }
-  .dom__acciones { display: flex; align-items: center; flex-wrap: wrap; gap: 1.2rem; margin-bottom: 1.4rem; }
-  .dom__tel { font-size: 1.5rem; color: var(--tortilla); text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
-  .dom__arte { position: relative; }
-  .dom__vel { position: absolute; inset: 40% 30% 30% -20%; background: repeating-linear-gradient(0deg, transparent 0 18px, rgba(255,194,26,.35) 18px 22px); -webkit-mask: linear-gradient(90deg, transparent, #000); mask: linear-gradient(90deg, transparent, #000); }
-  :global(.dom__moto) { position: relative; width: 100%; max-width: 560px; height: auto; filter: drop-shadow(0 26px 30px rgba(0,0,0,.5)); }
-  @supports (animation-timeline: view()) {
-    :global(.dom__moto) { animation: llega linear both; animation-timeline: view(); animation-range: entry 0% cover 40%; }
-    @keyframes llega { from { transform: translateX(45%) rotate(4deg); opacity: 0; } to { transform: none; opacity: 1; } }
+  .dom { position: relative; overflow: hidden; background: var(--rojo); color: #fff; padding: var(--aire) var(--margen) 0; display: grid; }
+  .dom h2.titular { max-width: none; font-size: clamp(2.1rem, 4.5vw, 5rem); }
+  .dom h2 span { display: block; white-space: nowrap; }
+  .dom p { margin: 1.6rem 0 2rem; max-width: 38ch; font-size: 1.125rem; }
+  .dom .boton--tinta:hover { background: #fff; border-color: #fff; color: var(--negro); }
+  .dom__arte { margin: 2.5rem 0 -1.4rem; justify-self: center; position: relative; z-index: 1; }
+  .dom__arte :global(.dom__moto) { width: min(84vw, 460px); height: auto; }
+  .dom__tel { display: block; margin: 0 calc(var(--margen) * -1); padding: 1.6rem 0 1.4rem; text-align: center; background: var(--negro); color: var(--hueso); text-decoration: none; white-space: nowrap;
+    font: 800 11.6vw/.9 var(--f-texto); font-stretch: 118%; letter-spacing: -.045em; font-variant-numeric: tabular-nums; }
+  .dom__tel:focus-visible { outline-offset: -6px; }
+  @media (min-width: 768px) {
+    .dom { grid-template-columns: 1fr 1fr; align-items: center; column-gap: 2rem; }
+    .dom__arte { margin: 0 0 -3.6vw; } .dom__arte :global(.dom__moto) { width: min(45vw, 760px); }
+    .dom__texto { padding-bottom: 4rem; }
+    .dom__tel { grid-column: 1 / -1; font-size: 12.4vw; padding: 2.4vw 0 2vw; }
   }
-  @media (max-width: 899px) { .dom { grid-template-columns: 1fr; } .dom__arte { order: -1; max-width: 420px; } }
-  @media (prefers-reduced-motion: reduce) { :global(.dom__moto) { animation: none !important; } }
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .dom__arte :global(.dom__moto) { animation: llega linear both; animation-timeline: view(); animation-range: entry 0% cover 38%; }
+      @keyframes llega { from { transform: translateX(38%); } }
+    }
+  }
 </style>

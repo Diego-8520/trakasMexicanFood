@@ -17,8 +17,10 @@ Aprendizajes del historial del proyecto (ver `memoria/historial-proyecto.md` y e
 - No sobrescribir trabajo aprobado: guardar versiones (`marca/`, p. ej. `marca/logo/*-master*.png`, `marca/mascota/v1-con-huecos/`).
 
 ## Estado de las piezas
-- **Sitio:** Astro 5 en la raíz (plan: `docs/superpowers/plans/2026-11-22-sitio-final-astro.md`). Portada concepto B "Cine de comal" + cinta roja: **aprobada** ("está perfecta"). `/menu` y tarjeta QR aprobadas.
-- **Logo vigente:** `marca/logo/logo-trakas-master-v2.png` (copias del sitio en `src/assets/brand/logo/`).
+- **Sitio:** Astro 5 en la raíz (plan: `docs/superpowers/plans/2026-11-22-sitio-final-astro.md`). Portada concepto B "Cine de comal" + cinta roja: aprobada, vigente en `main`. Portada street-luxury ("Del comal a la calle", según los 3 documentos del cliente): **en revisión**. `/menu` y tarjeta QR aprobadas.
+- **Logo vigente:** `marca/logo/logo.png` y `logo-sticker.png`, **sin banderas** (el cliente las retiró del logo y del relato; anteriores en `marca/logo/v2-con-banderas/`) (copias del sitio en `src/assets/brand/logo/`).
 - **Mascota oficial:** `marca/mascota/` (huecos blancos ya transparentes; recortes anteriores en `marca/mascota/v1-con-huecos/`; originales del cliente en `marca/originales-cliente/`). Copias del sitio en `src/assets/brand/mascota/`.
 - **Fuente de titulares:** `marca/fuente/` · servida desde `public/fonts/TrakasBrush.woff2` (mínimo 28 px).
 - **Videos y fotos:** el cliente los está produciendo según `docs/GUIA-VIDEOS.md`; se integran con `npm run media`.
+- **Color de los videos:** el cliente no quiere escenas amarillas. Todo clip nuevo pasa por `scripts/corregir-color.sh` (entrada sin corregir, una sola vez).
+- **Muestra en un solo HTML:** `npm run build && node scripts/html-unico.mjs salida.html`.

@@ -1,0 +1,31 @@
+---
+// Cabecera de la portada: transparente sobre el video, sólida al bajar (solo CSS).
+import { Image } from 'astro:assets';
+import logo from '../../assets/brand/logo/logo-sticker.png';
+---
+<header class="nav">
+  <a class="nav__logo" href="/" aria-label="Trakas Mexican Food, inicio">
+    <Image src={logo} alt="" width={60} densities={[1, 2, 3]} quality={75} loading="eager" />
+  </a>
+  <nav class="nav__links" aria-label="Principal">
+    <a class="nav__menu" href="/menu">Menú</a>
+    <a href="#nosotros">Oficio</a>
+    <a href="#chile">El Chile</a>
+    <a href="#domicilios">Domicilios</a>
+    <a href="#ubicacion">Visítanos</a>
+  </nav>
+</header>
+<style>
+  .nav { position: fixed; z-index: 60; inset: 0 0 auto; height: var(--nav-h); display: flex; align-items: center; justify-content: space-between;
+    padding: 0 var(--margen); background: var(--negro); }
+  .nav__logo { display: inline-flex; align-items: center; min-height: 44px; }
+  .nav__logo :global(img) { width: 60px; height: auto; }
+  .nav__links { display: flex; gap: clamp(1.2rem, 2.6vw, 2.6rem); }
+  .nav__links a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; font: 600 .9375rem/1 var(--f-texto); font-stretch: 112%; }
+  .nav__links a:hover { text-decoration: underline; text-underline-offset: .5em; text-decoration-thickness: 1px; }
+  @supports (animation-timeline: scroll()) {
+    .nav { background: linear-gradient(rgba(11,10,9,.75), transparent); animation: solida linear both; animation-timeline: scroll(root); animation-range: 60vh 90vh; }
+    @keyframes solida { to { background: var(--negro); } }
+  }
+  @media (max-width: 767px) { .nav__links a:not(.nav__menu) { display: none; } .nav__menu { font-size: 1rem !important; } }
+</style>
