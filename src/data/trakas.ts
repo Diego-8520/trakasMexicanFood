@@ -102,7 +102,7 @@ export const trakas: Negocio = {
 export const marca = {
   promesa: 'Birria en consomé y tortillas artesanales, del comal a la calle.',
   pilares: [
-    { titulo: 'Nada de paquete', texto: 'Tortilla artesanal, con sabor y textura de masa de verdad. Toca el comal cuando tú pides, no antes.' },
+    { titulo: 'Nada de tortilla de paquete', texto: 'Es artesanal, con sabor y textura de masa de verdad. Toca el comal cuando tú pides, no antes.' },
     { titulo: 'Sin afán', texto: 'La birria se marina en chiles y se cocina lento, hasta que la carne se deshace sola y deja un consomé para mojar.' },
     { titulo: 'Comal y calle', texto: 'Mexican food con corazón colombiano. La receta viene de allá; la forma de recibirte es de acá.' },
   ],
