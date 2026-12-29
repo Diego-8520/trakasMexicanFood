@@ -13,6 +13,7 @@ Aprendizajes del historial del proyecto (ver `memoria/historial-proyecto.md` y e
 - Las imágenes que aporta el cliente se usan tal cual. Solo se mejora la calidad técnica: recorte, fondo transparente, nitidez, resolución.
 - Para personajes, pedir o usar referencias visuales pronto; generar personajes por código rinde peor que su ilustración.
 - Textos en español que entienda cualquier colombiano: nada de "comal", "totopos" ni otros mexicanismos o anglicismos sin explicar.
+- El Chile va sin descripción de personaje: solo su nombre, su figura y el medidor de picante con llamas. Nada de fotos en blanco y negro.
 - Por ahora la página es solo de comida: nada de ropa, colecciones ni otros productos.
 - Revisar al 100 % antes de presentar: el cliente detecta defectos finos (letras, bordes, halos de recorte, restos).
 - Todo diseño pasa por el equipo de revisión (director de arte, ilustrador, tipógrafo, marca/web). Se aprueba con 8/10 o más por parte.

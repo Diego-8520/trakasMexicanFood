@@ -1,45 +1,53 @@
 ---
-// El Chile como anfitrión: su nombre en Trakas Brush y la figura completa pisándolo, sin taparlo.
-// Si llega media-original/chile.mp4 (npm run media), se suma el clip debajo.
+// El Chile presenta el picante: su nombre, la figura escupiendo fuego y el medidor de llamas. Sin descripción del personaje.
+// Si existe la foto "salsas", queda de fondo. Los niveles salen de trakas.menu.salsas.
 import { Image } from 'astro:assets';
-import VideoSection from '../VideoSection.astro';
-import { posterDe } from '../../lib/media';
+import Llamas from '../Llamas.astro';
+import { trakas } from '../../data/trakas';
+import { fotoDe } from '../../lib/media';
 import fuego from '../../assets/brand/mascota/chile-fuego.webp';
-const poster = posterDe('chile');
+const fondo = fotoDe('salsas');
 ---
 <section id="chile" class="chile" aria-labelledby="chile-titulo">
   <div class="chile__escena">
     <h2 id="chile-titulo" class="display chile__nombre"><span>El</span> <span>Chile</span></h2>
-    <Image src={fuego} alt="El Chile, mascota de Trakas, con gafas oscuras y sombrero, escupiendo fuego" widths={[480, 800, 1200]} sizes="(min-width: 768px) 46vw, 88vw" quality={82} class="chile__figura" />
+    <Image src={fuego} alt="El Chile, mascota de Trakas, escupiendo fuego" widths={[480, 800, 1200]} sizes="(min-width: 768px) 54vw, 88vw" quality={82} class="chile__figura" />
   </div>
-  <div class="chile__ficha">
-    <p class="chile__intro">Gafas oscuras, sombrero bien puesto y cero miedo al picante. El Chile te recibe, te recomienda la birria y te lleva el pedido en moto.</p>
-    <dl>
-      <div><dt>Pica, pero rico</dt><dd>Las salsas tienen carácter. Avisa si eres valiente.</dd></div>
-      <div><dt>No pregunta dos veces</dt><dd>¿No sabes qué pedir? Él ya pidió birria por ti.</dd></div>
-    </dl>
+  <div class="picante">
+    {fondo && <Image src={fondo} alt="" widths={[640, 1200, 1920]} sizes="100vw" quality={72} class="picante__fondo" />}
+    <h3 class="titular picante__titulo">¿Qué tan valiente eres?</h3>
+    <ul class="picante__lista">
+      {trakas.menu.salsas.map((s) => (
+        <li><strong>{s.nombre}</strong><Llamas nivel={s.fuego} /><span>{s.desc}</span></li>
+      ))}
+    </ul>
   </div>
-  {poster && <VideoSection clip="chile" poster={poster} alt="El Chile en el local" class="chile__clip" />}
 </section>
+
 <style>
-  .chile { position: relative; overflow: hidden; background: var(--negro); padding: var(--aire) var(--margen); }
+  .chile { position: relative; overflow: hidden; background: var(--negro); }
+  .chile__escena { padding: clamp(3rem, 5vw, 5rem) var(--margen) 0; }
   .chile__nombre { font-size: 25.6vw; line-height: .8; white-space: nowrap; color: var(--hueso); text-align: center; }
   .chile__escena :global(.chile__figura) { display: block; position: relative; width: min(88vw, 520px); height: auto; margin: 1rem auto 0; }
-  .chile__ficha { display: grid; gap: 2rem; margin-top: 2rem; }
-  .chile__intro { margin: 0; font-size: clamp(1.15rem, 1.6vw, 1.45rem); line-height: 1.4; max-width: 34ch; }
-  dl { margin: 0; display: grid; gap: 1.2rem; }
-  dl div { border-top: 1px solid var(--filete); padding-top: 1rem; }
-  dt { font-weight: 700; font-stretch: 114%; } dd { margin: .3rem 0 0; color: var(--hueso-2); }
-  :global(.chile__clip) { margin-top: 3rem; aspect-ratio: 16 / 9; }
+
+  .picante { position: relative; isolation: isolate; padding: clamp(3.5rem, 8vw, 8rem) var(--margen) var(--aire); }
+  .picante :global(.picante__fondo) { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; }
+  .picante:has(:global(.picante__fondo))::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, var(--negro) 4%, rgba(11,10,9,.55) 45%, rgba(11,10,9,.8)); }
+  .picante__titulo { max-width: 9em; }
+  .picante__lista { list-style: none; margin: clamp(2rem, 4vw, 4rem) 0 0; padding: 0; }
+  .picante__lista li { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: .5rem 1rem; padding: 1.5rem 0; border-top: 1px solid var(--filete); }
+  .picante__lista li:last-child { border-bottom: 1px solid var(--filete); }
+  .picante__lista strong { font: 700 clamp(1.4rem, 3vw, 2.6rem)/1.05 var(--f-texto); font-stretch: 120%; letter-spacing: -.02em; }
+  .picante__lista li > span:last-child { grid-column: 1 / -1; color: var(--hueso-2); }
+
   @media (min-width: 768px) {
-    .chile { padding-block: clamp(3rem, 5vw, 5rem); display: grid; grid-template-columns: 1fr 1fr; }
-    .chile__escena { grid-area: 1 / 1 / 2 / 3; display: grid; grid-template-columns: 1fr 1fr; }
-    .chile__nombre { grid-area: 1 / 1 / 2 / 3; text-align: left; font-size: 23.5vw; padding-top: 3vw; }
+    .chile__escena { display: grid; }
+    .chile__nombre { grid-area: 1 / 1; text-align: left; font-size: 23.5vw; padding-top: 3vw; }
     .chile__nombre span { display: block; }
-    .chile__escena :global(.chile__figura) { grid-area: 1 / 1 / 2 / 3; justify-self: end; align-self: end; width: min(54vw, 960px); margin: 0 -1vw 0 0; }
-    .chile__ficha { grid-area: 1 / 1; align-self: end; margin: 0; max-width: 30rem; gap: 1.6rem; position: relative; }
-    .chile__nombre { margin-bottom: 19rem; }
-    dl { grid-template-columns: 1fr 1fr; gap: 1.5rem; }
-    :global(.chile__clip) { grid-column: 1 / -1; }
+    .chile__escena :global(.chile__figura) { grid-area: 1 / 1; justify-self: end; align-self: end; width: min(54vw, 960px); margin: 0 -1vw 0 0; }
+    .picante__lista li { grid-template-columns: 1.1fr 1fr auto; padding: 2rem 0; }
+    .picante__lista li > :global(.llamas) { grid-column: 3; grid-row: 1; }
+    .picante__lista li > span:last-child { grid-column: 2; grid-row: 1; }
+    .picante__lista :global(.llama) { width: 2.1rem; height: 2.8rem; }
   }
 </style>

@@ -13,6 +13,7 @@ export interface Plato {
   conProteina?: boolean; // el cliente elige proteína (Birria, Pollo, Chorizo, Chanchullo)
 }
 export interface Proteina { nombre: string; desc: string }
+export interface Salsa { nombre: string; desc: string; fuego: 1 | 2 | 3 | 4 | 5 } // fuego: llamas encendidas de 5
 export interface Bebida { nombre: string; precio: number | null }
 export interface Negocio {
   nombre: string; nombresAlternos: string[]; eslogan: string;
@@ -22,7 +23,7 @@ export interface Negocio {
   googleMapsUrl: string; googleResenaUrl: string;
   horario: Franja[];
   redes: { instagram: string; facebook: string; tiktok: string };
-  menu: { platos: Plato[]; proteinas: Proteina[]; bebidas: Bebida[] };
+  menu: { platos: Plato[]; proteinas: Proteina[]; salsas: Salsa[]; bebidas: Bebida[] };
 }
 
 export const trakas: Negocio = {
@@ -83,6 +84,12 @@ export const trakas: Negocio = {
       { nombre: 'Pollo', desc: 'Desmechado y sazonado' },
       { nombre: 'Chorizo', desc: 'Picante y dorado' },
       { nombre: 'Chanchullo', desc: 'La mezcla especial de la casa' },
+    ],
+    // [CONFIRMAR] niveles generales: cambiar por el nombre real de cada salsa y sus llamas
+    salsas: [
+      { nombre: 'Suave', desc: 'Todo el sabor, casi nada de picante.', fuego: 1 },
+      { nombre: 'Picante', desc: 'Se siente, y pides más.', fuego: 3 },
+      { nombre: 'Para valientes', desc: 'Ten la bebida cerca.', fuego: 5 },
     ],
     bebidas: [
       { nombre: 'Agua de Jamaica', precio: null },

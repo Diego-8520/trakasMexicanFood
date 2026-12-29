@@ -29,6 +29,16 @@ test('los textos usan palabras que se entienden en Colombia', async ({ page }) =
   }
 });
 
+test('picante: cada nivel enciende sus llamas y se anuncia a lectores de pantalla', async ({ page }) => {
+  await page.goto('/');
+  const niveles = page.locator('#chile .picante__lista li');
+  expect(await niveles.count()).toBeGreaterThanOrEqual(3);
+  for (const li of await niveles.all()) {
+    const n = Number((await li.locator('.llamas').getAttribute('aria-label'))!.match(/Picante (\d) de 5/)![1]);
+    await expect(li.locator('.llama--on')).toHaveCount(n);
+  }
+});
+
 test('no quedan referencias a las banderas en el relato', async ({ page }) => {
   await page.goto('/');
   expect(await page.locator('body').textContent()).not.toMatch(/bandera/i);
