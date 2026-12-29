@@ -7,16 +7,31 @@ test('el póster del hero es la imagen prioritaria (LCP), no un video', async ({
   await expect(poster).toHaveAttribute('loading', 'eager');
 });
 
-test('el Chile anfitrión se ve en la primera pantalla (concepto B)', async ({ page }) => {
+test('el Chile tiene su propia escena y el hero queda libre para el video', async ({ page }) => {
   await page.goto('/');
-  await page.waitForTimeout(1500); // termina la animación de entrada
-  const chile = page.locator('[data-mascota-hero]');
+  await expect(page.locator('.hero img[alt*="Chile"]')).toHaveCount(0);
+  const chile = page.locator('#chile .chile__figura');
+  await chile.scrollIntoViewIfNeeded();
   await expect(chile).toBeVisible();
-  const caja = (await chile.boundingBox())!;
-  const vh = page.viewportSize()!.height;
-  expect(caja.y).toBeLessThan(vh);              // aparece sin desplazarse
-  expect(caja.y + caja.height).toBeLessThanOrEqual(vh);
-  expect(caja.height).toBeGreaterThanOrEqual(vh * 0.15);
+  expect((await chile.boundingBox())!.width).toBeGreaterThanOrEqual(page.viewportSize()!.width * 0.6);
+});
+
+test('la portada es solo de comida: sin ropa ni otros productos', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('#drops')).toHaveCount(0);
+  expect(await page.locator('body').innerText()).not.toMatch(/ropa|gorra|prenda|camiseta/i);
+});
+
+test('los textos usan palabras que se entienden en Colombia', async ({ page }) => {
+  for (const ruta of ['/', '/menu']) {
+    await page.goto(ruta);
+    expect(await page.locator('body').innerText()).not.toMatch(/comal|totopo|topping|\bdrops?\b/i);
+  }
+});
+
+test('no quedan referencias a las banderas en el relato', async ({ page }) => {
+  await page.goto('/');
+  expect(await page.locator('body').textContent()).not.toMatch(/bandera/i);
 });
 
 test('secciones con anclas para la navegación', async ({ page }) => {
@@ -97,12 +112,6 @@ test('móvil: "Pedir por WhatsApp" se ve completo sin desplazar', async ({ page 
   const cta = page.locator('.hero .ctas a').first();
   const caja = (await cta.boundingBox())!;
   expect(caja.y + caja.height).toBeLessThanOrEqual(page.viewportSize()!.height);
-  // el Chile no tapa los botones
-  const chile = (await page.locator('[data-mascota-hero]').boundingBox())!;
-  for (const b of await page.locator('.hero .ctas a').all()) {
-    const c = (await b.boundingBox())!;
-    expect(c.y + c.height <= chile.y + 10 || c.x + c.width <= chile.x).toBe(true);
-  }
 });
 
 test.describe('escritorio', () => {

@@ -1,31 +1,36 @@
 ---
-// Nosotros: qué hace distinta a Trakas (textos en marca.pilares). [Historia real del negocio pendiente del cliente]
+// El oficio: los pilares de marca con fotogramas reales de la cocina (salen de hero.mp4), en blanco y negro sobre hueso.
+import { Image } from 'astro:assets';
 import { marca } from '../../data/trakas';
-const pilares = marca.pilares.map((p, i) => ({ ...p, n: String(i + 1).padStart(2, '0') }));
+import { fotoDe } from '../../lib/media';
+const fotos = ['oficio-tortilla', 'oficio-birria', 'oficio-calle'].map(fotoDe);
+const altos = ['Manos con tatuajes dorando tortillas en la plancha', 'Pinzas sirviendo carne sobre las tortillas', 'Mano con cadena soltando cilantro sobre los tacos'];
+const pilares = marca.pilares.map((p, i) => ({ ...p, foto: fotos[i], alt: altos[i] }));
 ---
 <section id="nosotros" class="nos" aria-labelledby="nos-titulo">
-  <div class="nos__cab">
-    <p class="label kicker">Nosotros</p>
-    <h2 id="nos-titulo" class="display seccion-titulo">Mexican food<br />con corazón colombiano</h2>
-  </div>
+  <h2 id="nos-titulo" class="titular"><span>Sabor mexicano,</span> <span>corazón colombiano</span></h2>
   <ol class="pilares">
     {pilares.map((p) => (
       <li class="pilar">
-        <span class="pilar__n label" aria-hidden="true">{p.n}</span>
-        <h3 class="display pilar__titulo">{p.titulo}</h3>
-        <p>{p.texto}</p>
+        {p.foto && <div class="pilar__marco"><Image src={p.foto} alt={p.alt} widths={[420, 760, 1080]} sizes="(min-width: 768px) 40vw, 100vw" quality={74} class="pilar__foto" /></div>}
+        <div class="pilar__texto"><h3>{p.titulo}</h3><p>{p.texto}</p></div>
       </li>
     ))}
   </ol>
 </section>
 <style>
-  .nos { padding: clamp(4rem, 8vw, 7rem) clamp(1.2rem, 5vw, 5rem); border-top: 1px solid rgba(255,246,229,.08); }
-  .nos__cab { margin-bottom: 3rem; }
-  .pilares { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: clamp(1.5rem, 3vw, 3rem); }
-  .pilar { border-top: 3px solid var(--fuego); padding-top: 1.2rem; }
-  .pilar:first-child { border-color: var(--maiz); }
-  .pilar__n { font-size: 1.1rem; color: var(--fuego); }
-  .pilar__titulo { font-size: 2rem; margin: .4rem 0 .7rem; }
-  .pilar p { margin: 0; color: var(--tortilla-dim); line-height: 1.6; max-width: 30rem; }
-  @media (max-width: 899px) { .pilares { grid-template-columns: 1fr; } }
+  .nos h2.titular { max-width: none; font-size: clamp(1.8rem, 6.1vw, 6rem); }
+  .nos h2 span { display: block; }
+  .nos { background: var(--hueso); color: var(--negro); padding: var(--aire) var(--margen); }
+  .nos h2 { max-width: 10em; }
+  .pilares { list-style: none; margin: clamp(2.4rem, 6vw, 5.5rem) 0 0; padding: 0; display: grid; gap: 3.2rem; }
+  .pilar__marco { overflow: hidden; aspect-ratio: 4 / 5; background: #1a1816; }
+  .pilar :global(.pilar__foto) { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.22) brightness(.86); }
+  .pilar h3 { margin-top: 1.1rem; font: 700 clamp(1.25rem, 1.7vw, 1.6rem)/1.15 var(--f-texto); font-stretch: 118%; letter-spacing: -.015em; }
+  .pilar p { margin: .6rem 0 0; max-width: 42ch; color: var(--tinta-2); }
+  @media (min-width: 768px) {
+    .pilares { grid-template-columns: 5fr 3.4fr 3.4fr; gap: clamp(1rem, 2vw, 2rem); align-items: end; }
+    .pilar__texto { min-height: 11.5rem; }
+    .pilar:nth-child(n+2) .pilar__marco { aspect-ratio: 3 / 4; }
+  }
 </style>

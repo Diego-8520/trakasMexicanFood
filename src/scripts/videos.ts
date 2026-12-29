@@ -15,7 +15,7 @@ function cargar(v: HTMLVideoElement) {
   const base = `${v.dataset.src}-${resolucion()}`;
   for (const [ext, type] of [['webm', 'video/webm; codecs="av01.0.05M.08"'], ['mp4', 'video/mp4']]) {
     const s = document.createElement('source');
-    s.src = `${base}.${ext}`;
+    s.src = `${base}.${ext}${v.dataset.inicio ? `#t=${v.dataset.inicio}` : ''}`; // segundo de arranque opcional
     s.type = type;
     v.append(s);
   }

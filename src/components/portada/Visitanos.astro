@@ -7,32 +7,30 @@ const direccionLista = ![d.calle, d.ciudad].some((v) => v.includes('['));
 const resenaLista = !trakas.googleResenaUrl.includes('[');
 ---
 <section id="ubicacion" class="vis" aria-labelledby="vis-titulo">
-  <div>
-    <p class="label kicker">Visítanos</p>
-    <h2 id="vis-titulo" class="display seccion-titulo">Te esperamos<br />en el comal</h2>
-    <address class="vis__dir">
+  <div class="vis__cab">
+    <h2 id="vis-titulo" class="titular">Ven con los tuyos</h2>
+    <address>
       {direccionLista
         ? <>{d.calle}{d.barrio && !d.barrio.includes('[') ? `, ${d.barrio}` : ''}<br />{d.ciudad}</>
-        : <>Pregúntanos la dirección por WhatsApp</>}
+        : <>Escríbenos por WhatsApp y te mandamos la ubicación.</>}
     </address>
     <div class="vis__acciones">
       {direccionLista
-        ? <a class="btn btn--sol label" href={trakas.googleMapsUrl} target="_blank" rel="noopener">Cómo llegar</a>
-        : <a class="btn btn--sol label" href={whatsappUrl(marca.whatsapp.direccion)} target="_blank" rel="noopener">Pedir la dirección</a>}
-      {resenaLista && <a class="btn btn--vidrio label" href={trakas.googleResenaUrl} target="_blank" rel="noopener">Déjanos una reseña</a>}
+        ? <a class="boton boton--tinta" href={trakas.googleMapsUrl} target="_blank" rel="noopener">Cómo llegar</a>
+        : <a class="boton boton--tinta" href={whatsappUrl(marca.whatsapp.direccion)} target="_blank" rel="noopener">Pedir la ubicación</a>}
+      {resenaLista && <a class="enlace" href={trakas.googleResenaUrl} target="_blank" rel="noopener">Déjanos una reseña</a>}
     </div>
   </div>
-  <div class="vis__horario">
-    <h3 class="label vis__sub">Horario</h3>
-    <EstadoHorario variante="completo" />
-  </div>
+  <div class="vis__horario"><h3 class="sr-only">Horario</h3><EstadoHorario variante="completo" /></div>
 </section>
 <style>
-  .vis { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(2rem, 5vw, 5rem); align-items: start;
-    padding: clamp(4rem, 8vw, 7rem) clamp(1.2rem, 5vw, 5rem); }
-  .vis__dir { font-style: normal; font-size: 1.25rem; line-height: 1.5; margin: 1.6rem 0 1.8rem; color: var(--tortilla); }
-  .vis__acciones { display: flex; flex-wrap: wrap; gap: .9rem; }
-  .vis__horario { padding: 1.8rem; border-radius: 24px; background: var(--comal-2); border: 1px solid rgba(255,246,229,.08); }
-  .vis__sub { margin: 0 0 1rem; font-size: 1.4rem; color: var(--maiz); font-weight: 400; }
-  @media (max-width: 899px) { .vis { grid-template-columns: 1fr; } }
+  .vis { background: var(--hueso); color: var(--negro); padding: var(--aire) var(--margen); display: grid; gap: 3rem; }
+  .vis h2 { font-size: clamp(2.1rem, 5vw, 5rem); }
+  address { margin: 1.5rem 0 1.8rem; font-style: normal; font-size: 1.125rem; max-width: 36ch; color: var(--tinta-2); }
+  .vis__acciones { display: flex; flex-wrap: wrap; gap: .4rem 1.6rem; }
+  .vis__horario :global(.horario__estado) { background: none !important; border: 0; padding: 0; color: var(--negro); font: 700 1.0625rem/1.3 var(--f-texto); font-stretch: 114%; }
+  .vis__horario :global(.horario__lista) { margin-top: 1.2rem; gap: 0; border-top: 1px solid var(--negro); }
+  .vis__horario :global(.horario__lista li) { padding: .72rem 0; border-bottom: 1px solid var(--filete-t); font-size: clamp(1.1rem, 1.5vw, 1.35rem); font-weight: 600; font-stretch: 112%; }
+  .vis .vis__horario :global(.horario .horario__lista li.cerrado) { color: var(--tinta-2); opacity: 1; font-weight: 400; }
+  @media (min-width: 900px) { .vis { grid-template-columns: 1.25fr 1fr; gap: clamp(3rem, 8vw, 9rem); align-items: end; } }
 </style>

@@ -49,7 +49,7 @@ docs/                     Plan, guion visual de videos (GUIA-VIDEOS.md), captura
 
 ## Dónde se cambia cada cosa
 - **Datos del negocio, menú y precios:** `src/data/trakas.ts`. Lo que tenga `[corchetes]` no se muestra al público hasta completarlo.
-- **Mensaje de marca** (promesa, pilares de Nosotros, frases de la cinta, mensajes de WhatsApp): bloque `marca` en `src/data/trakas.ts`. Idea central: *birria en consomé y tortillas artesanales, al comal cuando pides*.
+- **Mensaje de marca** (promesa, pilares de Nosotros, frases de la cinta, mensajes de WhatsApp): bloque `marca` en `src/data/trakas.ts`. Idea central: *birria en consomé y tortillas artesanales, del fuego a la calle*.
 - **Dominio:** `SITE_URL` en `astro.config.mjs`; después `npm run qr`.
 - **Colores y tipografías:** `src/styles/tokens.css`.
 

@@ -42,12 +42,15 @@ const { mensaje = marca.whatsapp.pedido, texto = 'Pedir por WhatsApp', fijo = fa
     const wa = document.querySelector<HTMLElement>('[data-wa-diferido]');
     const hero = document.querySelector('.hero');
     if (wa && hero) {
-      const obs = new IntersectionObserver(([e]) => {
-        const visible = !e.isIntersecting;
+      // Se esconde en el hero, en domicilios y visítanos (tienen su propio botón) y en el pie
+      const tapados = new Set<Element>([hero]);
+      const obs = new IntersectionObserver((entradas) => {
+        for (const e of entradas) tapados[e.isIntersecting ? 'add' : 'delete'](e.target);
+        const visible = tapados.size === 0;
         wa.classList.toggle('visible', visible);
         wa.toggleAttribute('inert', !visible);
-      }, { rootMargin: '-40% 0px 0px 0px' }); // aparece cuando el hero ya va de salida
-      obs.observe(hero);
+      }, { rootMargin: '-40% 0px -25% 0px' });
+      [hero, ...document.querySelectorAll('#domicilios, #ubicacion, .pie')].forEach((el) => obs.observe(el));
       wa.setAttribute('inert', '');
     }
   </script>
