@@ -68,11 +68,11 @@ export const trakas: Negocio = {
       { id: 'burrito', nombre: 'Burrito Mexicano', precio: 25000, conProteina: true,
         desc: 'Tortilla artesanal de harina, grande y bien cargada: tu proteína, queso fundido y salsa de la casa. A dos manos.' },
       { id: 'chilaquiles', nombre: 'Chilaquiles', precio: 20000,
-        desc: 'Totopos crujientes bañados en salsa roja, con crema, queso y cilantro. Levantan a cualquiera, a cualquier hora.' },
+        desc: 'Trozos de tortilla crujiente bañados en salsa roja, con crema, queso y cilantro. Levantan a cualquiera, a cualquier hora.' },
       { id: 'ramen', nombre: 'Ramen', precio: 20000, destacado: true,
         desc: 'Fideos en el consomé de la birria, con carne desmechada y huevo. Para los días de cuchara y las noches largas.' },
       { id: 'dorilocos', nombre: 'Dorilocos', precio: 20000, conProteina: true,
-        desc: 'La bolsa de Doritos abierta y cargada: tu proteína, queso, salsas y toppings. Antojo de calle, con cuchara.' },
+        desc: 'La bolsa de Doritos abierta y cargada: tu proteína, queso, salsas y adiciones. Antojo de calle, con cuchara.' },
       { id: 'volcanes', nombre: 'Volcanes x3', precio: 20000, conProteina: true,
         desc: 'Tres tostadas, queso gratinado que se desborda y tu proteína encima. Aquí nadie sale limpio.' },
       { id: 'gringas', nombre: 'Gringas x3', precio: 25000,
@@ -81,7 +81,7 @@ export const trakas: Negocio = {
     proteinas: [
       { nombre: 'Birria', desc: 'Res marinada en chiles y cocida lento' },
       { nombre: 'Pollo', desc: 'Desmechado y sazonado' },
-      { nombre: 'Chorizo', desc: 'Picosito y dorado' },
+      { nombre: 'Chorizo', desc: 'Picante y dorado' },
       { nombre: 'Chanchullo', desc: 'La mezcla especial de la casa' },
     ],
     bebidas: [
@@ -95,22 +95,22 @@ export const trakas: Negocio = {
 
 /* ==========================================================
    MENSAJE DE MARCA — una sola idea en todo el sitio:
-   del comal a la calle (birria en consomé + tortillas artesanales).
+   del fuego a la calle (birria en consomé + tortillas artesanales).
+   Palabras que entienda cualquier colombiano: nada de "comal", "totopos" ni "toppings".
    Voz: directa, segura, sin poses. La actitud se apoya siempre en un hecho de la cocina.
    Portada, /menu, cinta, WhatsApp y datos para Google leen de aquí.
    ========================================================== */
 export const marca = {
-  promesa: 'Birria en consomé y tortillas artesanales, del comal a la calle.',
+  promesa: 'Birria en consomé y tortillas artesanales, del fuego a la calle.',
   pilares: [
-    { titulo: 'Nada de tortilla de paquete', texto: 'Es artesanal, con sabor y textura de masa de verdad. Toca el comal cuando tú pides, no antes.' },
-    { titulo: 'Sin afán', texto: 'La birria se marina en chiles y se cocina lento, hasta que la carne se deshace sola y deja un consomé para mojar.' },
-    { titulo: 'Comal y calle', texto: 'Mexican food con corazón colombiano. La receta viene de allá; la forma de recibirte es de acá.' },
+    { titulo: 'Nada de tortilla de paquete', texto: 'La nuestra es artesanal, con sabor y textura de masa de verdad. La calentamos cuando tú pides, no antes.' },
+    { titulo: 'Cocida sin afán', texto: 'La birria es carne de res marinada en chiles y cocida lento, hasta que se deshace sola. De ahí sale el consomé para mojar.' },
+    { titulo: 'De allá y de acá', texto: 'La receta viene de México. La forma de recibirte es bien colombiana.' },
   ],
-  cinta: ['¡Pica rico!', 'Del comal a la calle', 'Nada de tortilla de paquete', 'Birria en consomé', 'Avisa si eres valiente'],
+  cinta: ['¡Pica rico!', 'Del fuego a la calle', 'Nada de tortilla de paquete', 'Birria en consomé', 'Avisa si eres valiente'],
   whatsapp: {
     pedido: '¡Hola Trakas! Quiero hacer un pedido 🌮',
     domicilio: '¡Hola Trakas! Quiero un domicilio 🛵',
-    drop: '¡Hola Trakas! Avísenme cuando salga el primer drop 🧢',
     direccion: '¡Hola Trakas! ¿Me mandan la ubicación del local?',
   },
 };

@@ -16,10 +16,17 @@ test('el Chile tiene su propia escena y el hero queda libre para el video', asyn
   expect((await chile.boundingBox())!.width).toBeGreaterThanOrEqual(page.viewportSize()!.width * 0.6);
 });
 
-test('los drops no simulan inventario: sin precios y con aviso claro', async ({ page }) => {
+test('la portada es solo de comida: sin ropa ni otros productos', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('#drops')).toContainText('Todavía no hay nada a la venta');
-  await expect(page.locator('#drops')).not.toContainText('$');
+  await expect(page.locator('#drops')).toHaveCount(0);
+  expect(await page.locator('body').innerText()).not.toMatch(/ropa|gorra|prenda|camiseta/i);
+});
+
+test('los textos usan palabras que se entienden en Colombia', async ({ page }) => {
+  for (const ruta of ['/', '/menu']) {
+    await page.goto(ruta);
+    expect(await page.locator('body').innerText()).not.toMatch(/comal|totopo|topping|\bdrops?\b/i);
+  }
 });
 
 test('no quedan referencias a las banderas en el relato', async ({ page }) => {
@@ -29,7 +36,7 @@ test('no quedan referencias a las banderas en el relato', async ({ page }) => {
 
 test('secciones con anclas para la navegación', async ({ page }) => {
   await page.goto('/');
-  for (const id of ['menu', 'chile', 'nosotros', 'domicilios', 'drops', 'ubicacion']) {
+  for (const id of ['menu', 'chile', 'nosotros', 'domicilios', 'ubicacion']) {
     await expect(page.locator(`#${id}`)).toHaveCount(1);
   }
 });

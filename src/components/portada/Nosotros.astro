@@ -4,11 +4,11 @@ import { Image } from 'astro:assets';
 import { marca } from '../../data/trakas';
 import { fotoDe } from '../../lib/media';
 const fotos = ['oficio-tortilla', 'oficio-birria', 'oficio-calle'].map(fotoDe);
-const altos = ['Manos con tatuajes dorando tortillas en el comal', 'Pinzas sirviendo carne sobre las tortillas', 'Mano con cadena soltando cilantro sobre los tacos'];
+const altos = ['Manos con tatuajes dorando tortillas en la plancha', 'Pinzas sirviendo carne sobre las tortillas', 'Mano con cadena soltando cilantro sobre los tacos'];
 const pilares = marca.pilares.map((p, i) => ({ ...p, foto: fotos[i], alt: altos[i] }));
 ---
 <section id="nosotros" class="nos" aria-labelledby="nos-titulo">
-  <h2 id="nos-titulo" class="titular"><span>Técnica de allá,</span> <span>calle de acá</span></h2>
+  <h2 id="nos-titulo" class="titular"><span>Sabor mexicano,</span> <span>corazón colombiano</span></h2>
   <ol class="pilares">
     {pilares.map((p) => (
       <li class="pilar">
@@ -19,7 +19,7 @@ const pilares = marca.pilares.map((p, i) => ({ ...p, foto: fotos[i], alt: altos[
   </ol>
 </section>
 <style>
-  .nos h2.titular { max-width: none; font-size: clamp(1.85rem, 6.6vw, 6.4rem); }
+  .nos h2.titular { max-width: none; font-size: clamp(1.8rem, 6.1vw, 6rem); }
   .nos h2 span { display: block; }
   .nos { background: var(--hueso); color: var(--negro); padding: var(--aire) var(--margen); }
   .nos h2 { max-width: 10em; }

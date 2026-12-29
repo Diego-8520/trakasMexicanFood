@@ -9,7 +9,7 @@ const nombres = { instagram: 'Instagram', facebook: 'Facebook', tiktok: 'TikTok'
   <div class="pie__fila">
     <p class="pie__promesa">{marca.promesa}</p>
     <nav aria-label="Pie de página">
-      <a href="/menu">Menú</a><a href="#nosotros">Oficio</a><a href="#chile">El Chile</a><a href="#domicilios">Domicilios</a><a href="#ubicacion">Visítanos</a>
+      <a href="/menu">Menú</a><a href="#nosotros">Nosotros</a><a href="#chile">El Chile</a><a href="#domicilios">Domicilios</a><a href="#ubicacion">Visítanos</a>
       {redes.map(([red, url]) => <a href={url} target="_blank" rel="noopener">{nombres[red]}</a>)}
     </nav>
     <p class="pie__txt">{resumenHorario(trakas.horario)}<br />WhatsApp <a href={whatsappUrl(marca.whatsapp.pedido)} target="_blank" rel="noopener">{trakas.telefonoVisible}</a><br />© {new Date().getFullYear()} {trakas.nombre}</p>

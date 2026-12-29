@@ -40,6 +40,6 @@ document.querySelectorAll('video[data-clip]').forEach(v=>io.observe(v))})()`;
 html = html.replace('</body>', () => `<script>${guion}</script></body>`);
 html = html.replaceAll('href="/menu"', 'href="#menu"').replaceAll('href="/"', 'href="#"'); // /menu no va en este archivo
 html = html.replaceAll('data-video=', 'data-vs='); // el cargador del sitio no actúa aquí
-html = html.replace('</title>', '</title><meta name="claude:search" content="Portada de Trakas Mexican Food, sitio de comida mexicana con pedidos por WhatsApp. Muestra platos con precio, el oficio de la cocina, la mascota El Chile, domicilios, adelanto de ropa y horario. Estética street-luxury en negro, hueso y rojo.">');
+html = html.replace('</title>', '</title><meta name="claude:search" content="Portada de Trakas Mexican Food, sitio de comida mexicana con pedidos por WhatsApp. Muestra platos con precio, el oficio de la cocina, la mascota El Chile, domicilios y horario. Estética street-luxury en negro, hueso y rojo.">');
 writeFileSync(process.argv[2], html);
 console.log(`${(html.length / 1048576).toFixed(1)} MB · rutas sueltas: ${[...new Set(html.match(/(?:src|href)="\/[^"]{0,60}/g) ?? [])].join(' ') || 'ninguna'}`);
